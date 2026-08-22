@@ -1,0 +1,19 @@
+---
+title: "Design Patterns"
+number-sections: true
+---
+
+# Design Patterns {.unnumbered}
+
+## Patterns
+
+Design patterns are typical solutions to commonly occurring problems in software design. They are like pre-made blueprints that you can customize to solve a recurring design problem in your code.[^1]
+
+
+
+
+
+---
+### References 
+
+[^1]: [Refactoring Guru](https://refactoring.guru/design-patterns/what-is-pattern)
