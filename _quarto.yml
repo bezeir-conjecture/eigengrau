@@ -4,7 +4,7 @@ project:
 
 book:
   title: "eigengrau"
-  author: "Norah Jones"
+  author: "Vaibhav"
   date: "8/2/2026"
   chapters:
     - index.qmd
