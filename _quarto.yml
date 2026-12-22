@@ -11,6 +11,10 @@ book:
     - intro.qmd
     - summary.qmd
     - references.qmd
+    - part: "Part 1"
+      chapters:
+        - content/ch1/server.qmd
+        - content/ch1/design_patterns.qmd
 
 bibliography: references.bib
 

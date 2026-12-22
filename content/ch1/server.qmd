@@ -1,0 +1,26 @@
+---
+title: "Serve"
+number-sections: true
+toc: true
+---
+
+
+
+# I mean whaaa ? {.unnumbered}
+
+## init
+
+When you write *p = 42 where p is an int*, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..[^1]
+
+
+
+
+
+
+
+
+***
+
+### References 
+
+[^1]: [Low level Craft](https://www.lowlevelcraft.com/articles/c-pointers-and-memory-the-truth)

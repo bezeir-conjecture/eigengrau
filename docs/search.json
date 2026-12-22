@@ -38,5 +38,71 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "content/ch1/server.html",
+    "href": "content/ch1/server.html",
+    "title": "3  Serve",
+    "section": "",
+    "text": "I mean whaaa ?",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Serve</span>"
+    ]
+  },
+  {
+    "objectID": "content/ch1/server.html#init",
+    "href": "content/ch1/server.html#init",
+    "title": "3  Serve",
+    "section": "3.1 init",
+    "text": "3.1 init\nWhen you write p = 42 where p is an int, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..1\n\n\n3.1.1 References",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Serve</span>"
+    ]
+  },
+  {
+    "objectID": "content/ch1/server.html#footnotes",
+    "href": "content/ch1/server.html#footnotes",
+    "title": "3  Serve",
+    "section": "",
+    "text": "Low level Craft↩︎",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Serve</span>"
+    ]
+  },
+  {
+    "objectID": "content/ch1/design_patterns.html",
+    "href": "content/ch1/design_patterns.html",
+    "title": "4  Design Patterns",
+    "section": "",
+    "text": "Design Patterns",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Design Patterns</span>"
+    ]
+  },
+  {
+    "objectID": "content/ch1/design_patterns.html#patterns",
+    "href": "content/ch1/design_patterns.html#patterns",
+    "title": "4  Design Patterns",
+    "section": "4.1 Patterns",
+    "text": "4.1 Patterns\nDesign patterns are typical solutions to commonly occurring problems in software design. They are like pre-made blueprints that you can customize to solve a recurring design problem in your code.1\n\n\n4.1.1 References",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Design Patterns</span>"
+    ]
+  },
+  {
+    "objectID": "content/ch1/design_patterns.html#footnotes",
+    "href": "content/ch1/design_patterns.html#footnotes",
+    "title": "4  Design Patterns",
+    "section": "",
+    "text": "Refactoring Guru↩︎",
+    "crumbs": [
+      "Part 1",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Design Patterns</span>"
+    ]
   }
 ]
