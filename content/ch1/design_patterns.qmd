@@ -14,7 +14,8 @@ Design patterns are typical solutions to commonly occurring problems in software
 
 
 
----
+***
+
 ### References 
 
 [^1]: [Refactoring Guru](https://refactoring.guru/design-patterns/what-is-pattern)

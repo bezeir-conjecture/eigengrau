@@ -55,7 +55,7 @@
     "href": "content/ch1/server.html#init",
     "title": "3  Serve",
     "section": "3.1 init",
-    "text": "3.1 init\nWhen you write p = 42 where p is an int, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..1\n\n\n3.1.1 References",
+    "text": "3.1 init\nWhen you write p = 42 where p is an int, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..1\n\nOkay so I need to start with C somewhere I guess.\n\n3.1.1 Euclidean Algorithm\n\n3.1.1.1 Overview\nDefinition : Given two non negative integers x and y, the goal is to find largest number which can divide both x and y. (aka GCD) . Mathematically defined as 2\n\\[ \\gcd(a,b) = \\max \\{ k &gt; 0 : (k \\mid a) \\text{ and } (k \\mid b) \\} \\]\n\nAbove definition is associative i.e. gcd(a,b,c) = gcd(a, gcd (b,c))\nTime complexity is O(log min(x,y))\nHow it works is subtract the smaller number from larger number until one of them becomes 0\n\nint gcd(int u, int v)\n{\n    int temp;\n    while (u&gt;0)\n    {\n        #printf(\"High :%d Low: %d \\n\", u ,v);\n        if (u&lt;v)\n        {   \n            temp = u; u =v ; v=temp;\n        }\n        u = u-v;\n        \n\n    }\n    return v;\n}\nThe idea here is\n\nIf g divides a and b, it also divides a-b. On the other hand, if  \\(g\\)  divides  \\(a-b\\)  and  \\(b\\) , then it also divides  \\(a = b + (a-b)\\) , which means that the sets of the common divisors of  \\(\\{a, b\\}\\)  and  \\(\\{b,a-b\\}\\)  coincide.\n\n\n\n\\[\\gcd(a, b) = \\begin{cases}a,&\\text{if }b = 0 \\\\ \\gcd(b, a \\bmod b),&\\text{otherwise.}\\end{cases}\\]\n\nAn intuitive way to think about this is through tiling a rectangle, let’s say we want to tile an 18 x 14 floor with square tiles. In order to find the largest sqaure that fits evenly without cutting any tiles,\n  1. Start with largest sqaure tile that could fit in the room (14x14)\n  2. Once we place a 12x12 tile, remaining area is 14x4\n  3. Fill the remaining space with next biggest sqaure i.e. 4x4 (can fill two instead making the remaining space 6x4).\n  4. Next, repeat with next largest square i.e.4x4 (remaining 2x6)\n  5. Next can fill remaining space with three 2x2 sqaure tiles\n  6. Making the largest square that can cover entire floor being 2x2\n\n\n\n\n\n\n3.1.2 References",
     "crumbs": [
       "Part 1",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Serve</span>"
@@ -66,7 +66,7 @@
     "href": "content/ch1/server.html#footnotes",
     "title": "3  Serve",
     "section": "",
-    "text": "Low level Craft↩︎",
+    "text": "Low level Craft↩︎\nCP Algorithms↩︎",
     "crumbs": [
       "Part 1",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Serve</span>"

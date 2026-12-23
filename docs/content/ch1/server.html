@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -73,10 +108,39 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -171,14 +235,15 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#init" id="toc-init" class="nav-link" data-scroll-target="#init"><span class="header-section-number">3.1</span> init</a>
   <ul class="collapse">
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">3.1.1</span> References</a></li>
+  <li><a href="#euclidean-algorithm" id="toc-euclidean-algorithm" class="nav-link" data-scroll-target="#euclidean-algorithm"><span class="header-section-number">3.1.1</span> Euclidean Algorithm</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">3.1.2</span> References</a></li>
   </ul></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/ch1/server.html">Part 1</a></li><li class="breadcrumb-item"><a href="../../content/ch1/server.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Serve</span></a></li></ol></nav>
 <div class="quarto-title">
@@ -199,14 +264,62 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="i-mean-whaaa" class="level1 unnumbered">
+<section id="i-mean-whaaa" class="level1 unnumbered page-columns page-full">
 <h1 class="unnumbered">I mean whaaa ?</h1>
-<section id="init" class="level2" data-number="3.1">
+<section id="init" class="level2 page-columns page-full" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="init"><span class="header-section-number">3.1</span> init</h2>
 <p>When you write <em>p = 42 where p is an int</em>, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <hr>
-<section id="references" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="references"><span class="header-section-number">3.1.1</span> References</h3>
+<p>Okay so I need to start with C somewhere I guess.</p>
+<section id="euclidean-algorithm" class="level3 page-columns page-full" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="euclidean-algorithm"><span class="header-section-number">3.1.1</span> Euclidean Algorithm</h3>
+<section id="overview" class="level4 page-columns page-full" data-number="3.1.1.1">
+<h4 data-number="3.1.1.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">3.1.1.1</span> Overview</h4>
+<p><strong>Definition</strong> : Given two <strong>non negative</strong> integers x and y, the goal is to find largest number which can divide both x and y. (<em>aka</em> GCD) . Mathematically defined as <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span class="math display">\[ \gcd(a,b) = \max \{ k &gt; 0 : (k \mid a) \text{ and } (k \mid b) \} \]</span></p>
+<ul>
+<li>Above definition is <em>associative</em> i.e.&nbsp;<strong>gcd(a,b,c) = gcd(a, gcd (b,c))</strong></li>
+<li>Time complexity is <strong>O(log min(x,y))</strong></li>
+<li>How it works is subtract the smaller number from larger number until one of them becomes 0</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> gcd<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> v<span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> temp<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>u<span class="op">&gt;</span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="pp">#</span><span class="er">printf("High :%d Low: %d \n", u ,v);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>u<span class="op">&lt;</span>v<span class="op">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span>   </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>            temp <span class="op">=</span> u<span class="op">;</span> u <span class="op">=</span>v <span class="op">;</span> v<span class="op">=</span>temp<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> u<span class="op">-</span>v<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> v<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The idea here is</p>
+<blockquote class="blockquote">
+<p><mark>If g divides a and b, it also divides a-b. On the other hand, if  <span class="math inline">\(g\)</span>  divides  <span class="math inline">\(a-b\)</span>  and  <span class="math inline">\(b\)</span> , then it also divides  <span class="math inline">\(a = b + (a-b)\)</span> , which means that the sets of the common divisors of  <span class="math inline">\(\{a, b\}\)</span>  and  <span class="math inline">\(\{b,a-b\}\)</span>  coincide.</mark></p>
+</blockquote>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><span class="math display">\[\gcd(a, b) = \begin{cases}a,&amp;\text{if }b = 0 \\ \gcd(b, a \bmod b),&amp;\text{otherwise.}\end{cases}\]</span></p>
+</div></div><ul>
+<li><p>An intuitive way to think about this is through tiling a rectangle, let’s say we want to tile an 18 x 14 floor with square tiles. In order to find the largest sqaure that fits evenly without cutting any tiles,</p>
+<pre><code>  1. Start with largest sqaure tile that could fit in the room (14x14)
+  2. Once we place a 12x12 tile, remaining area is 14x4
+  3. Fill the remaining space with next biggest sqaure i.e. 4x4 (can fill two instead making the remaining space 6x4).
+  4. Next, repeat with next largest square i.e.4x4 (remaining 2x6)
+  5. Next can fill remaining space with three 2x2 sqaure tiles
+  6. Making the largest square that can cover entire floor being 2x2</code></pre></li>
+</ul>
+<p><img src="../../Pasted image 20261223070910.png" class="img-fluid"></p>
+<hr>
+</section>
+</section>
+<section id="references" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="references"><span class="header-section-number">3.1.2</span> References</h3>
 
 
 </section>
@@ -216,6 +329,7 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <ol>
 <li id="fn1"><p><a href="https://www.lowlevelcraft.com/articles/c-pointers-and-memory-the-truth">Low level Craft</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://cp-algorithms.com/">CP Algorithms</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

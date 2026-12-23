@@ -13,14 +13,68 @@ toc: true
 When you write *p = 42 where p is an int*, the compiler translates that into a single MOV instruction on x86. Four bytes get written. That is all. No bounds check. No type verification at runtime. No guard pages unless the OS happens to have mapped one at the edge of the allocation..[^1]
 
 
+***
+
+Okay so I need to start with C somewhere I guess.
 
 
+### Euclidean Algorithm
+
+#### Overview
+**Definition** : Given two **non negative** integers x and y, the goal is to find largest number which can divide both x and y. (*aka* GCD) . Mathematically defined as [^2]
+
+$$ \gcd(a,b) = \max \{ k > 0 : (k \mid a) \text{ and } (k \mid b) \} $$
 
 
+- Above definition is *associative* i.e. **gcd(a,b,c) = gcd(a, gcd (b,c))**
+- Time complexity is **O(log min(x,y))**
+- How it works is subtract the smaller number from larger number until one of them becomes 0
 
+```c
+int gcd(int u, int v)
+{
+    int temp;
+    while (u>0)
+    {
+        #printf("High :%d Low: %d \n", u ,v);
+        if (u<v)
+        {   
+            temp = u; u =v ; v=temp;
+        }
+        u = u-v;
+        
+
+    }
+    return v;
+}
+```
+
+The idea here is 
+
+> 
+> [If g divides a and b, it also divides a-b. On the other hand, if  $g$  divides  $a-b$  and  $b$ , then it also divides  $a = b + (a-b)$ , which means that the sets of the common divisors of  $\{a, b\}$  and  $\{b,a-b\}$  coincide.]{.mark}
+
+::: {.column-margin}
+
+
+$$\gcd(a, b) = \begin{cases}a,&\text{if }b = 0 \\ \gcd(b, a \bmod b),&\text{otherwise.}\end{cases}$$
+:::
+
+- An intuitive way to think about this is through tiling a rectangle, let's say we want to tile an 18 x 14 floor with square tiles. In order to find the largest sqaure that fits evenly without cutting any tiles, 
+
+		1. Start with largest sqaure tile that could fit in the room (14x14)
+		2. Once we place a 12x12 tile, remaining area is 14x4
+		3. Fill the remaining space with next biggest sqaure i.e. 4x4 (can fill two instead making the remaining space 6x4).
+		4. Next, repeat with next largest square i.e.4x4 (remaining 2x6)
+		5. Next can fill remaining space with three 2x2 sqaure tiles
+		6. Making the largest square that can cover entire floor being 2x2
+
+
+![](../../Pasted%20image%2020261223070910.png)
 
 ***
 
 ### References 
 
 [^1]: [Low level Craft](https://www.lowlevelcraft.com/articles/c-pointers-and-memory-the-truth)
+[^2]: [CP Algorithms](https://cp-algorithms.com/)
